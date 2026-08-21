@@ -27,7 +27,7 @@ class ProductionScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text('Bitácora de Producción',
-                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.black87)),
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.black87)),
                       const SizedBox(height: 4),
                       Text('${records.length} registros en la bitácora',
                           style: const TextStyle(fontSize: 13, color: Colors.black54)),
@@ -121,7 +121,7 @@ class ProductionScreen extends StatelessWidget {
                                   ),
                                   IconButton(
                                     icon: const Icon(Icons.delete, size: 18),
-                                    color: const Color(0xFFEF4444).withOpacity(0.7),
+                                    color: const Color(0xFFEF4444).withValues(alpha: 0.7),
                                     onPressed: () {
                                       state.deleteProduction(r.id);
                                       ToastHelper.show(context, 'Registro eliminado', type: ToastType.info);
@@ -142,7 +142,7 @@ class ProductionScreen extends StatelessWidget {
                               const Text('📋', style: TextStyle(fontSize: 56, color: Colors.black12)),
                               const SizedBox(height: 12),
                               const Text('No hay registros de producción',
-                                  style: const TextStyle(color: Colors.black54)),
+                                  style: TextStyle(color: Colors.black54)),
                             ],
                           ),
                         ),
@@ -167,7 +167,7 @@ class ProductionScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.12),
+        color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text('$value ppm', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: color)),
@@ -217,6 +217,7 @@ class ProductionScreen extends StatelessWidget {
                           lastDate: DateTime(2030),
                         );
                         if (date != null) {
+                          if (!ctx.mounted) return;
                           final time = await showTimePicker(
                             context: ctx,
                             initialTime: TimeOfDay.fromDateTime(selectedDate),
@@ -265,7 +266,7 @@ class ProductionScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   CheckboxListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Filtros lavados', style: const TextStyle(fontSize: 14)),
+                    title: const Text('Filtros lavados', style: TextStyle(fontSize: 14)),
                     value: filtersWashed,
                     onChanged: (v) => setDialogState(() => filtersWashed = v ?? false),
                     activeColor: const Color(0xFF2B528A),

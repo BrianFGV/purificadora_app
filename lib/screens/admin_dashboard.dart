@@ -90,7 +90,7 @@ class AdminDashboard extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: state.branches.length,
-              separatorBuilder: (_, __) => Divider(color: Colors.grey.withOpacity(0.2)),
+              separatorBuilder: (_, __) => Divider(color: Colors.grey.withValues(alpha: 0.2)),
               itemBuilder: (context, index) {
                 final branch = state.branches[index];
                 return ListTile(
@@ -138,13 +138,13 @@ class AdminDashboard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: color.withOpacity(0.2),
+                      color: color.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Icon(icon, color: color, size: 28),
                   ),
                   const Spacer(),
-                  Icon(Icons.arrow_forward_ios, color: Colors.grey.withOpacity(0.5), size: 16),
+                  Icon(Icons.arrow_forward_ios, color: Colors.grey.withValues(alpha: 0.5), size: 16),
                 ],
               ),
               const Spacer(),

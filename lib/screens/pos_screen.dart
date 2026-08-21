@@ -57,9 +57,9 @@ class PosScreen extends StatelessWidget {
             children: [
               const Icon(Icons.point_of_sale, size: 64, color: Color(0xFF26C6DA)),
               const SizedBox(height: 24),
-              const Text('Caja Cerrada', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black87)),
+              const Text('Caja Cerrada', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black87)),
               const SizedBox(height: 8),
-              const Text('Abre la caja para comenzar a cobrar', style: const TextStyle(color: Colors.black54)),
+              const Text('Abre la caja para comenzar a cobrar', style: TextStyle(color: Colors.black54)),
               const SizedBox(height: 32),
               SizedBox(
                 width: 300,
@@ -99,20 +99,20 @@ class PosScreen extends StatelessWidget {
         // Stats
         Row(
           children: [
-            const Text('Catálogo de Productos', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.black87)),
+            const Text('Catálogo de Productos', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.black87)),
             const Spacer(),
             ElevatedButton.icon(
               onPressed: () => _showAccountsReceivableDialog(context, state),
               icon: const Icon(Icons.handshake, size: 16),
               label: const Text('Créditos'),
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.blue.withOpacity(0.8)),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.blue.withValues(alpha: 0.8)),
             ),
             const SizedBox(width: 8),
             ElevatedButton.icon(
               onPressed: () => _showCashDialog(context, state),
               icon: const Icon(Icons.account_balance_wallet, size: 16),
               label: const Text('Movimientos'),
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.orange.withOpacity(0.8)),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.orange.withValues(alpha: 0.8)),
             ),
             const SizedBox(width: 8),
             ElevatedButton.icon(
@@ -122,7 +122,7 @@ class PosScreen extends StatelessWidget {
               },
               icon: const Icon(Icons.lock, size: 16),
               label: const Text('Corte Caja'),
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.red.withOpacity(0.8)),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.red.withValues(alpha: 0.8)),
             ),
           ],
         ),
@@ -138,7 +138,7 @@ class PosScreen extends StatelessWidget {
           const SizedBox(height: 28),
           Row(
             children: [
-              const Text('Historial de Ventas', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.black87)),
+              const Text('Historial de Ventas', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.black87)),
               const Spacer(),
               TextButton.icon(
                 onPressed: () {
@@ -146,7 +146,7 @@ class PosScreen extends StatelessWidget {
                   ToastHelper.show(context, 'Historial limpiado', type: ToastType.info);
                 },
                 icon: const Icon(Icons.delete_sweep, size: 18, color: Colors.black54),
-                label: const Text('Limpiar', style: const TextStyle(color: Colors.black54)),
+                label: const Text('Limpiar', style: TextStyle(color: Colors.black54)),
               ),
             ],
           ),
@@ -155,7 +155,7 @@ class PosScreen extends StatelessWidget {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: DataTable(
-                headingTextStyle: TextStyle(
+                headingTextStyle: const TextStyle(
                   fontSize: 12, fontWeight: FontWeight.w600,
                   color: Colors.black54,
                   letterSpacing: 0.5,
@@ -198,9 +198,9 @@ class PosScreen extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             child: Row(
               children: [
-                const Text('🧾', style: const TextStyle(fontSize: 20)),
+                const Text('🧾', style: TextStyle(fontSize: 20)),
                 const SizedBox(width: 10),
-                const Text('Ticket Actual', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.black87)),
+                const Text('Ticket Actual', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.black87)),
                 const Spacer(),
                 if (hasItems)
                   IconButton(
@@ -214,7 +214,7 @@ class PosScreen extends StatelessWidget {
               ],
             ),
           ),
-          Divider(color: Colors.grey.withOpacity(0.2), height: 1),
+          Divider(color: Colors.grey.withValues(alpha: 0.2), height: 1),
 
           // Items
           Expanded(
@@ -234,16 +234,16 @@ class PosScreen extends StatelessWidget {
                         const Text('🛒', style: TextStyle(fontSize: 48, color: Colors.black12)),
                         const SizedBox(height: 12),
                         const Text('No hay artículos en la venta',
-                            style: const TextStyle(color: Colors.black54)),
+                            style: TextStyle(color: Colors.black54)),
                         const SizedBox(height: 4),
                         const Text('Selecciona un producto del catálogo',
-                            style: const TextStyle(fontSize: 13, color: Colors.black38)),
+                            style: TextStyle(fontSize: 13, color: Colors.black38)),
                       ],
                     ),
                   ),
           ),
 
-          Divider(color: Colors.grey.withOpacity(0.2), height: 1),
+          Divider(color: Colors.grey.withValues(alpha: 0.2), height: 1),
 
           // Footer
           Padding(
@@ -253,7 +253,7 @@ class PosScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Total:', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.black87)),
+                    const Text('Total:', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.black87)),
                     Text(
                       '\$${state.ticketTotal.toStringAsFixed(2)}',
                       style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Color(0xFF10B981)),
@@ -266,11 +266,11 @@ class PosScreen extends StatelessWidget {
                   child: ElevatedButton.icon(
                     onPressed: hasItems ? () => _showPaymentDialog(context, state) : null,
                     icon: const Icon(Icons.payments, size: 22),
-                    label: const Text('COBRAR', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                    label: const Text('COBRAR', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       backgroundColor: const Color(0xFF10B981),
-                      disabledBackgroundColor: const Color(0xFF10B981).withOpacity(0.3),
+                      disabledBackgroundColor: const Color(0xFF10B981).withValues(alpha: 0.3),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
                   ),
@@ -283,23 +283,6 @@ class PosScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildBadge(String text, IconData icon, Color color) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.12),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: color),
-          const SizedBox(width: 6),
-          Text(text, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: color)),
-        ],
-      ),
-    );
-  }
 
   void _showPaymentDialog(BuildContext context, AppState state) {
     final total = state.ticketTotal;
@@ -350,7 +333,7 @@ class PosScreen extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: isCredit ? Colors.orange.withOpacity(0.08) : const Color(0xFF10B981).withOpacity(0.08),
+                      color: isCredit ? Colors.orange.withValues(alpha: 0.08) : const Color(0xFF10B981).withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Column(
@@ -391,12 +374,12 @@ class PosScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF10B981).withOpacity(0.08),
+                        color: const Color(0xFF10B981).withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Column(
                         children: [
-                          const Text('Cambio', style: const TextStyle(fontSize: 13, color: Colors.black54)),
+                          const Text('Cambio', style: TextStyle(fontSize: 13, color: Colors.black54)),
                           Text('\$${change.toStringAsFixed(2)}',
                               style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: Color(0xFF10B981))),
                         ],
@@ -473,7 +456,7 @@ class PosScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<String>(
-                value: typeCtrl.text,
+                initialValue: typeCtrl.text,
                 decoration: const InputDecoration(labelText: 'Tipo'),
                 items: const [
                   DropdownMenuItem(value: 'in', child: Text('Ingreso Manual (Fondo)')),
@@ -678,10 +661,10 @@ class _ProductCardState extends State<_ProductCard> with SingleTickerProviderSta
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: Colors.grey.withOpacity(0.2)),
+            border: Border.all(color: Colors.grey.withValues(alpha: 0.2)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -737,7 +720,7 @@ class _TicketItemRow extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.grey.withOpacity(0.3)),
+              border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -762,7 +745,7 @@ class _TicketItemRow extends StatelessWidget {
           ),
           IconButton(
             onPressed: () => state.removeFromTicket(item.id),
-            icon: Icon(Icons.close, size: 18, color: Colors.red.withOpacity(0.6)),
+            icon: Icon(Icons.close, size: 18, color: Colors.red.withValues(alpha: 0.6)),
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(minWidth: 32),
           ),

@@ -38,7 +38,7 @@ class ToastHelper {
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
-          side: BorderSide(color: color.withOpacity(0.3)),
+          side: BorderSide(color: color.withValues(alpha: 0.3)),
         ),
         margin: const EdgeInsets.only(bottom: 20, left: 20, right: 20),
         duration: const Duration(seconds: 3),

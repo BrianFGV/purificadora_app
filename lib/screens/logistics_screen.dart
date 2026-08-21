@@ -34,7 +34,7 @@ class LogisticsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Logística y Rutas de Reparto',
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.black87)),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.black87)),
                     const SizedBox(height: 4),
                     Text('${routes.length} rutas registradas',
                         style: const TextStyle(fontSize: 13, color: Colors.black54)),
@@ -94,7 +94,7 @@ class LogisticsScreen extends StatelessWidget {
                         const Text('🚚', style: TextStyle(fontSize: 56, color: Colors.black12)),
                         const SizedBox(height: 12),
                         const Text('No hay rutas registradas',
-                            style: const TextStyle(color: Colors.black54)),
+                            style: TextStyle(color: Colors.black54)),
                       ],
                     ),
                   ),
@@ -123,7 +123,7 @@ class LogisticsScreen extends StatelessWidget {
               children: [
                 content,
                 const SizedBox(height: 32),
-                const Text('App del Repartidor', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                const Text('App del Repartidor', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 16),
                 _buildMobileDriverView(context, state),
               ],
@@ -144,9 +144,9 @@ class LogisticsScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: Colors.grey.withOpacity(0.3), width: 8),
+        border: Border.all(color: Colors.grey.withValues(alpha: 0.3), width: 8),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 20, offset: const Offset(0, 10)),
+          BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 20, offset: const Offset(0, 10)),
         ],
       ),
       child: ClipRRect(
@@ -160,7 +160,7 @@ class LogisticsScreen extends StatelessWidget {
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('12:00', style: const TextStyle(fontSize: 12, color: Colors.white, fontWeight: FontWeight.bold)),
+                  Text('12:00', style: TextStyle(fontSize: 12, color: Colors.white, fontWeight: FontWeight.bold)),
                   Row(
                     children: [
                       Icon(Icons.signal_cellular_4_bar, size: 14, color: Colors.white),
@@ -231,10 +231,10 @@ class LogisticsScreen extends StatelessWidget {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      const Text('Siguiente Parada', style: const TextStyle(color: Colors.black54, fontSize: 12)),
+                                      const Text('Siguiente Parada', style: TextStyle(color: Colors.black54, fontSize: 12)),
                                       const SizedBox(height: 4),
-                                      const Text('Cliente: Abarrotes Doña Mari', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.black87)),
-                                      const Text('Dirección: Av. Principal 123', style: const TextStyle(color: Colors.black54, fontSize: 13)),
+                                      const Text('Cliente: Abarrotes Doña Mari', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.black87)),
+                                      const Text('Dirección: Av. Principal 123', style: TextStyle(color: Colors.black54, fontSize: 13)),
                                       const SizedBox(height: 16),
                                       SizedBox(
                                         width: double.infinity,
@@ -271,9 +271,9 @@ class LogisticsScreen extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  Icon(Icons.map, color: const Color(0xFF3B82F6).withOpacity(0.8)),
-                  Icon(Icons.list, color: Colors.white.withOpacity(0.3)),
-                  Icon(Icons.settings, color: Colors.white.withOpacity(0.3)),
+                  Icon(Icons.map, color: const Color(0xFF3B82F6).withValues(alpha: 0.8)),
+                  Icon(Icons.list, color: Colors.white.withValues(alpha: 0.3)),
+                  Icon(Icons.settings, color: Colors.white.withValues(alpha: 0.3)),
                 ],
               ),
             ),
@@ -283,17 +283,6 @@ class LogisticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _mapPin(IconData icon, Color color) {
-    return Container(
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.2),
-        shape: BoxShape.circle,
-        border: Border.all(color: color, width: 2),
-      ),
-      child: Icon(icon, color: color, size: 24),
-    );
-  }
 
   Widget _buildRouteCard(BuildContext context, AppState state, DeliveryRoute route) {
     final config = _statusConfig[route.status] ?? _statusConfig['pending']!;
@@ -318,7 +307,7 @@ class LogisticsScreen extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                     decoration: BoxDecoration(
-                      color: statusColor.withOpacity(0.12),
+                      color: statusColor.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(statusLabel,
@@ -350,7 +339,7 @@ class LogisticsScreen extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: progress,
                   minHeight: 8,
-                  backgroundColor: Colors.grey.withOpacity(0.2),
+                  backgroundColor: Colors.grey.withValues(alpha: 0.2),
                   valueColor: AlwaysStoppedAnimation(statusColor),
                 ),
               ),
@@ -412,7 +401,7 @@ class LogisticsScreen extends StatelessWidget {
                   const SizedBox(width: 4),
                   IconButton(
                     onPressed: () => _showRouteDialog(context, state, existing: route),
-                    icon: Icon(Icons.edit, size: 18, color: Colors.white.withOpacity(0.4)),
+                    icon: Icon(Icons.edit, size: 18, color: Colors.white.withValues(alpha: 0.4)),
                     tooltip: 'Editar',
                   ),
                   IconButton(
@@ -420,7 +409,7 @@ class LogisticsScreen extends StatelessWidget {
                       state.deleteRoute(route.id);
                       ToastHelper.show(context, 'Ruta eliminada', type: ToastType.info);
                     },
-                    icon: Icon(Icons.delete, size: 18, color: const Color(0xFFEF4444).withOpacity(0.7)),
+                    icon: Icon(Icons.delete, size: 18, color: const Color(0xFFEF4444).withValues(alpha: 0.7)),
                     tooltip: 'Eliminar',
                   ),
                 ],
@@ -501,7 +490,7 @@ class LogisticsScreen extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: 16),
-                const Text('Clientes Asignados (Geolocalizados)', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                const Text('Clientes Asignados (Geolocalizados)', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
                 const SizedBox(height: 8),
                 SizedBox(
                   height: 100,

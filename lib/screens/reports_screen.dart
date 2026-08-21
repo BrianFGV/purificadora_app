@@ -18,11 +18,11 @@ class ReportsScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Reportes y Exportación de Datos',
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.black87)),
+              Text('Reportes y Exportación de Datos',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.black87)),
               const SizedBox(height: 8),
-              const Text('Genera reportes en formato Excel (.xlsx) de las diferentes áreas del sistema.',
-                  style: const TextStyle(color: Colors.black54)),
+              Text('Genera reportes en formato Excel (.xlsx) de las diferentes áreas del sistema.',
+                  style: TextStyle(color: Colors.black54)),
               const SizedBox(height: 32),
               
               Wrap(
@@ -81,7 +81,7 @@ class ReportsScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.2),
+                  color: color.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(icon, color: color, size: 32),

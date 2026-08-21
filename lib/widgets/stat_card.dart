@@ -37,14 +37,14 @@ class _StatCardState extends State<StatCard> {
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
             color: _isHovered
-                ? const Color(0xFF2B528A).withOpacity(0.3)
-                : Colors.grey.withOpacity(0.2),
+                ? const Color(0xFF2B528A).withValues(alpha: 0.3)
+                : Colors.grey.withValues(alpha: 0.2),
           ),
           boxShadow: [
             BoxShadow(
               color: _isHovered
-                  ? Colors.black.withOpacity(0.08)
-                  : Colors.black.withOpacity(0.02),
+                  ? Colors.black.withValues(alpha: 0.08)
+                  : Colors.black.withValues(alpha: 0.02),
               blurRadius: _isHovered ? 15 : 8,
               offset: const Offset(0, 4),
             ),
@@ -60,7 +60,7 @@ class _StatCardState extends State<StatCard> {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: widget.color.withOpacity(0.12),
+                    color: widget.color.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(widget.icon, color: widget.color, size: 22),
@@ -83,7 +83,7 @@ class _StatCardState extends State<StatCard> {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
-                color: Colors.black.withOpacity(0.5),
+                color: Colors.black.withValues(alpha: 0.5),
               ),
             ),
           ],

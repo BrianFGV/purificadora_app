@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../features/branches/branches_module.dart';
+import '../features/clients/clients_module.dart';
 import '../features/companies/companies_module.dart';
 import '../features/suppliers/suppliers_module.dart';
 import '../state/app_state.dart';
@@ -30,6 +31,7 @@ class _MainDashboardState extends State<MainDashboard> {
     _NavItem(icon: Icons.store_outlined, selectedIcon: Icons.store, label: 'Sucursales'),
     _NavItem(icon: Icons.business_outlined, selectedIcon: Icons.business, label: 'Empresas'),
     _NavItem(icon: Icons.local_shipping_outlined, selectedIcon: Icons.local_shipping, label: 'Proveedores'),
+    _NavItem(icon: Icons.people_outline, selectedIcon: Icons.people, label: 'Clientes'),
     _NavItem(icon: Icons.analytics_outlined, selectedIcon: Icons.analytics, label: 'Reportes'),
   ];
 
@@ -42,6 +44,7 @@ class _MainDashboardState extends State<MainDashboard> {
     'Gestión de Sucursales',
     'Empresas y Datos Fiscales',
     'Catálogo de Proveedores',
+    'Catálogo de Clientes',
     'Reportes y Exportación',
   ];
 
@@ -58,7 +61,7 @@ class _MainDashboardState extends State<MainDashboard> {
             if (isWide) VerticalDivider(
               width: 1,
               thickness: 1,
-              color: Colors.grey.withOpacity(0.2),
+              color: Colors.grey.withValues(alpha: 0.2),
             ),
             Expanded(
               child: Column(
@@ -120,7 +123,7 @@ class _MainDashboardState extends State<MainDashboard> {
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF2B528A).withOpacity(0.3),
+                        color: const Color(0xFF2B528A).withValues(alpha: 0.3),
                         blurRadius: 12,
                         offset: const Offset(0, 4),
                       ),
@@ -137,7 +140,7 @@ class _MainDashboardState extends State<MainDashboard> {
                     children: [
                       const Text(
                         'Purificadora',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                           color: Colors.black87,
@@ -156,7 +159,7 @@ class _MainDashboardState extends State<MainDashboard> {
               ],
             ),
           ),
-          Divider(color: Colors.grey.withOpacity(0.2), height: 1),
+          Divider(color: Colors.grey.withValues(alpha: 0.2), height: 1),
 
           // Nav items
           Expanded(
@@ -181,12 +184,12 @@ class _MainDashboardState extends State<MainDashboard> {
                             borderRadius: BorderRadius.circular(12),
                             gradient: isActive
                                 ? LinearGradient(colors: [
-                                    const Color(0xFF2B528A).withOpacity(0.1),
-                                    const Color(0xFF0277BD).withOpacity(0.05),
+                                    const Color(0xFF2B528A).withValues(alpha: 0.1),
+                                    const Color(0xFF0277BD).withValues(alpha: 0.05),
                                   ])
                                 : null,
                             border: isActive
-                                ? Border.all(color: const Color(0xFF2B528A).withOpacity(0.2))
+                                ? Border.all(color: const Color(0xFF2B528A).withValues(alpha: 0.2))
                                 : Border.all(color: Colors.transparent),
                           ),
                           child: Row(
@@ -239,7 +242,7 @@ class _MainDashboardState extends State<MainDashboard> {
           ),
 
           // Footer
-          Divider(color: Colors.grey.withOpacity(0.2), height: 1),
+          Divider(color: Colors.grey.withValues(alpha: 0.2), height: 1),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
@@ -262,7 +265,7 @@ class _MainDashboardState extends State<MainDashboard> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Administrador', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.black87)),
+                      const Text('Administrador', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.black87)),
                       Text('admin@purificadora.mx', style: const TextStyle(fontSize: 10, color: Colors.black54)),
                     ],
                   ),
@@ -293,7 +296,7 @@ class _MainDashboardState extends State<MainDashboard> {
                 onDestinationSelected: (i) =>
                     setState(() => _selectedIndex = i),
                 backgroundColor: Colors.white,
-                indicatorColor: const Color(0xFF2B528A).withOpacity(0.1),
+                indicatorColor: const Color(0xFF2B528A).withValues(alpha: 0.1),
                 destinations: _navItems.map((item) {
                   return NavigationDestination(
                     icon: Icon(item.icon, color: Colors.black54),
@@ -317,7 +320,7 @@ class _MainDashboardState extends State<MainDashboard> {
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
       decoration: BoxDecoration(
         color: const Color(0xFF2B528A),
-        border: Border(bottom: BorderSide(color: Colors.black.withOpacity(0.1))),
+        border: Border(bottom: BorderSide(color: Colors.black.withValues(alpha: 0.1))),
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -334,11 +337,11 @@ class _MainDashboardState extends State<MainDashboard> {
               ),
               if (showDate) ...[
                 const SizedBox(width: 24),
-                Icon(Icons.calendar_today, size: 16, color: Colors.white.withOpacity(0.8)),
+                Icon(Icons.calendar_today, size: 16, color: Colors.white.withValues(alpha: 0.8)),
                 const SizedBox(width: 8),
                 Text(
                   _formatDate(DateTime.now()),
-                  style: TextStyle(fontSize: 13, color: Colors.white.withOpacity(0.8)),
+                  style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.8)),
                 ),
               ],
             ],
@@ -367,6 +370,8 @@ class _MainDashboardState extends State<MainDashboard> {
       case 7:
         return SuppliersModule.buildPage(key: const ValueKey('suppliers'));
       case 8:
+        return ClientsModule.buildPage(key: const ValueKey('clients'));
+      case 9:
         return const ReportsScreen(key: ValueKey('reports'));
       default:
         return const SizedBox.shrink();
