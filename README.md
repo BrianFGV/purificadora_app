@@ -58,8 +58,3 @@ Dado que la aplicación almacena sus datos en memoria mediante `Provider`, cada 
    flutter run -d windows
    ```
    *(o `flutter run -d chrome` para navegador web).*
-
-## 🔮 Siguientes Pasos (Roadmap)
-
-- **Integración con Supabase:** Migrar el `AppState` actual para conectarse a una base de datos PostgreSQL alojada en la nube (Supabase), permitiendo autenticación de usuarios, roles (Admin, Chofer) y persistencia real de los datos.
-- **App Móvil de Repartidor Independiente:** Extraer el módulo de logística simulado en una aplicación independiente exclusiva para dispositivos Android/iOS de los choferes.
