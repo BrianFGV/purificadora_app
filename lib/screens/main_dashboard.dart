@@ -4,6 +4,9 @@ import '../features/branches/branches_module.dart';
 import '../features/clients/clients_module.dart';
 import '../features/companies/companies_module.dart';
 import '../features/suppliers/suppliers_module.dart';
+import '../features/advertising/advertising_module.dart';
+import '../features/vehicles/vehicles_module.dart';
+import '../features/mechanics/mechanics_module.dart';
 import '../state/app_state.dart';
 import 'pos_screen.dart';
 import 'production_screen.dart';
@@ -32,6 +35,9 @@ class _MainDashboardState extends State<MainDashboard> {
     _NavItem(icon: Icons.business_outlined, selectedIcon: Icons.business, label: 'Empresas'),
     _NavItem(icon: Icons.local_shipping_outlined, selectedIcon: Icons.local_shipping, label: 'Proveedores'),
     _NavItem(icon: Icons.people_outline, selectedIcon: Icons.people, label: 'Clientes'),
+    _NavItem(icon: Icons.campaign_outlined, selectedIcon: Icons.campaign, label: 'Publicitarios'),
+    _NavItem(icon: Icons.directions_car_outlined, selectedIcon: Icons.directions_car, label: 'Vehículos'),
+    _NavItem(icon: Icons.build_outlined, selectedIcon: Icons.build, label: 'Mecánicos'),
     _NavItem(icon: Icons.analytics_outlined, selectedIcon: Icons.analytics, label: 'Reportes'),
   ];
 
@@ -45,6 +51,9 @@ class _MainDashboardState extends State<MainDashboard> {
     'Empresas y Datos Fiscales',
     'Catálogo de Proveedores',
     'Catálogo de Clientes',
+    'Catálogo de Publicitarios',
+    'Catálogo de Vehículos',
+    'Catálogo de Talleres Mecánicos',
     'Reportes y Exportación',
   ];
 
@@ -372,6 +381,12 @@ class _MainDashboardState extends State<MainDashboard> {
       case 8:
         return ClientsModule.buildPage(key: const ValueKey('clients'));
       case 9:
+        return AdvertisingModule.buildPage(key: const ValueKey('advertising'));
+      case 10:
+        return VehiclesModule.buildPage(key: const ValueKey('vehicles'));
+      case 11:
+        return MechanicsModule.buildPage(key: const ValueKey('mechanics'));
+      case 12:
         return const ReportsScreen(key: ValueKey('reports'));
       default:
         return const SizedBox.shrink();
