@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:purificadora/screens/asset_loans_screen.dart';
+import 'package:purificadora/screens/branch_transfers_screen.dart';
 import '../features/branches/branches_module.dart';
 import '../features/clients/clients_module.dart';
 import '../features/companies/companies_module.dart';
@@ -14,6 +16,7 @@ import 'logistics_screen.dart';
 import 'inventory_screen.dart';
 import 'admin_dashboard.dart';
 import 'reports_screen.dart';
+// IMPORT NUEVO: Asegúrate de que la ruta coincida con donde guardaste el archivo
 
 class MainDashboard extends StatefulWidget {
   const MainDashboard({super.key});
@@ -39,6 +42,9 @@ class _MainDashboardState extends State<MainDashboard> {
     _NavItem(icon: Icons.directions_car_outlined, selectedIcon: Icons.directions_car, label: 'Vehículos'),
     _NavItem(icon: Icons.build_outlined, selectedIcon: Icons.build, label: 'Mecánicos'),
     _NavItem(icon: Icons.analytics_outlined, selectedIcon: Icons.analytics, label: 'Reportes'),
+    // NUEVO ITEM AÑADIDO:
+    _NavItem(icon: Icons.handshake_outlined, selectedIcon: Icons.handshake, label: 'Préstamos'),
+    _NavItem(icon: Icons.sync_alt_outlined, selectedIcon: Icons.sync_alt, label: 'Traspasos'),
   ];
 
   final List<String> _titles = [
@@ -55,6 +61,9 @@ class _MainDashboardState extends State<MainDashboard> {
     'Catálogo de Vehículos',
     'Catálogo de Talleres Mecánicos',
     'Reportes y Exportación',
+    // NUEVO TÍTULO AÑADIDO:
+    'Control de Consignaciones',
+    'Traspaso entre Sucursales',
   ];
 
   @override
@@ -388,6 +397,9 @@ class _MainDashboardState extends State<MainDashboard> {
         return MechanicsModule.buildPage(key: const ValueKey('mechanics'));
       case 12:
         return const ReportsScreen(key: ValueKey('reports'));
+      case 13:
+        return const AssetLoansScreen(key: ValueKey('asset_loans'));
+      case 14: return const BranchTransfersScreen(key: ValueKey('transfers'));
       default:
         return const SizedBox.shrink();
     }
