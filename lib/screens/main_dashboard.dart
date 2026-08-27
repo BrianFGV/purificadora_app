@@ -61,7 +61,6 @@ class _MainDashboardState extends State<MainDashboard> {
     'Catálogo de Vehículos',
     'Catálogo de Talleres Mecánicos',
     'Reportes y Exportación',
-    // NUEVO TÍTULO AÑADIDO:
     'Control de Consignaciones',
     'Traspaso entre Sucursales',
   ];
@@ -179,7 +178,7 @@ class _MainDashboardState extends State<MainDashboard> {
           ),
           Divider(color: Colors.grey.withValues(alpha: 0.2), height: 1),
 
-          // Nav items
+          
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

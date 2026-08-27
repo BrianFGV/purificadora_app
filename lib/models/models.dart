@@ -79,14 +79,14 @@ class Sale {
   );
 }
 
-/// Registro de producción
 class ProductionRecord {
   final String id;
-  DateTime date;
-  double liters;
-  double chlorine;
-  bool filtersWashed;
-  String operator;
+  final DateTime date;
+  final double liters;
+  final double chlorine;
+  final bool filtersWashed;
+  final String operator;
+  final int garrafones; // Agregamos Garrafones
 
   ProductionRecord({
     required this.id,
@@ -95,30 +95,44 @@ class ProductionRecord {
     required this.chlorine,
     required this.filtersWashed,
     required this.operator,
+    this.garrafones = 0, // Valor por defecto
   });
 
-  Map<String, dynamic> toJson() => {
-    'id': id, 'date': date.toIso8601String(), 'liters': liters,
-    'chlorine': chlorine, 'filtersWashed': filtersWashed, 'operator': operator,
-  };
+  factory ProductionRecord.fromJson(Map<String, dynamic> json) {
+    return ProductionRecord(
+      id: json['id'].toString(),
+      date: DateTime.parse(json['date']),
+      liters: (json['liters'] as num).toDouble(),
+      chlorine: (json['chlorine'] as num).toDouble(),
+      filtersWashed: json['filters_washed'] ?? false,
+      operator: json['operator'] ?? '',
+      garrafones: json['garrafones'] ?? 0, // Leemos de Supabase
+    );
+  }
 
-  factory ProductionRecord.fromJson(Map<String, dynamic> json) => ProductionRecord(
-    id: json['id'], date: DateTime.parse(json['date']),
-    liters: (json['liters'] as num).toDouble(),
-    chlorine: (json['chlorine'] as num).toDouble(),
-    filtersWashed: json['filtersWashed'], operator: json['operator'],
-  );
+  Map<String, dynamic> toJson() {
+    return {
+      'date': date.toIso8601String(),
+      'liters': liters,
+      'chlorine': chlorine,
+      'filters_washed': filtersWashed,
+      'operator': operator,
+      'garrafones': garrafones, // Enviamos a Supabase
+    };
+  }
 }
 
-/// Ruta de reparto
 class DeliveryRoute {
   final String id;
-  String name;
-  String driver;
-  String status; // 'pending', 'in_progress', 'completed'
+  final String name;
+  final String driver;
+  String status;
   int completed;
-  int total;
-  List<String> clientIds;
+  final int total;
+  final List<String> clientIds;
+
+  // Calculamos el progreso como propiedad getter
+  double get progress => total > 0 ? completed / total : 0.0;
 
   DeliveryRoute({
     required this.id,
@@ -127,22 +141,32 @@ class DeliveryRoute {
     required this.status,
     required this.completed,
     required this.total,
-    this.clientIds = const [],
+    required this.clientIds,
   });
 
-  double get progress => total > 0 ? completed / total : 0;
+  factory DeliveryRoute.fromJson(Map<String, dynamic> json) {
+    return DeliveryRoute(
+      id: json['id'].toString(),
+      name: json['name'] ?? '',
+      driver: json['driver'] ?? '',
+      status: json['status'] ?? 'pending',
+      completed: json['completed'] ?? 0,
+      total: json['total'] ?? 0,
+      // Supabase guarda los arrays como List<dynamic>, lo casteamos a List<String>
+      clientIds: List<String>.from(json['client_ids'] ?? []),
+    );
+  }
 
-  Map<String, dynamic> toJson() => {
-    'id': id, 'name': name, 'driver': driver,
-    'status': status, 'completed': completed, 'total': total,
-    'clientIds': clientIds,
-  };
-
-  factory DeliveryRoute.fromJson(Map<String, dynamic> json) => DeliveryRoute(
-    id: json['id'], name: json['name'], driver: json['driver'],
-    status: json['status'], completed: json['completed'], total: json['total'],
-    clientIds: List<String>.from(json['clientIds'] ?? []),
-  );
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'driver': driver,
+      'status': status,
+      'completed': completed,
+      'total': total,
+      'client_ids': clientIds,
+    };
+  }
 }
 
 /// Estado del inventario
